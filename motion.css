@@ -141,8 +141,8 @@ h1,h2,h3{font-weight:700;color:#111}
 .project-ledger-row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 .project-ledger-row .row-index{font-size:10px;color:#888;font-variant-numeric:tabular-nums}
 .project-ledger-row .row-title{font-size:13px;font-weight:600;line-height:1.35}
-.project-ledger-row .row-subtitle{display:block;margin-top:4px;color:#777;font-size:9px;font-weight:400}
-.project-ledger-row .row-client{overflow:hidden;color:#747474;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.project-ledger-row .row-subtitle{display:block;margin-top:4px;color:#777;font-size:12px;font-weight:400}
+.project-ledger-row .row-client{overflow:hidden;color:#747474;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
 .project-ledger-row .row-value{font-size:11px;font-weight:500;white-space:nowrap}
 .project-ledger-row .row-arrow{font-size:20px;color:var(--red);text-align:right;opacity:.7;transition:transform .3s,opacity .3s}
 .project-ledger-row:hover .row-arrow,.project-ledger-row:focus-visible .row-arrow{transform:translate(2px,-2px);opacity:1}
@@ -187,7 +187,7 @@ h1,h2,h3{font-weight:700;color:#111}
  .project-ledger-row .row-client{display:none}
  .project-ledger-row .row-value{font-size:9px;white-space:normal}
  .project-ledger-row .row-title{font-size:10px}
- .project-ledger-row .row-subtitle{font-size:8px}
+ .project-ledger-row .row-subtitle{font-size:11px}
  .project-ledger-row:hover .row-preview,.project-ledger-row:focus-visible .row-preview{width:106px}
  .project-ledger-row .row-preview img{width:106px;height:66px}
  .project-ledger-row .row-preview small{font-size:6px}
