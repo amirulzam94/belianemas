@@ -639,6 +639,7 @@ h1,h2,h3{font-weight:700;color:#111}
 
 /* Inverted site header palette. */
 .site-header{background:#111}
+@media(min-width:1101px){.site-header{padding-left:32px}}
 .desktop-nav>a,.desktop-nav .nav-dropdown>a{color:#fff}
 .desktop-nav a:after{background:var(--red)}
 .desktop-nav>a.nav-active:after,.desktop-nav .nav-dropdown>a.nav-active:after{right:0;background:var(--red)}
