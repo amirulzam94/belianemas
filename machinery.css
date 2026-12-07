@@ -4,6 +4,7 @@
 .machine-register{padding-top:94px;padding-bottom:116px}
 .machine-register-heading{margin-bottom:37px}
 .machine-overline{color:var(--machine-red)}
+.machine-disclaimer{display:block;margin-top:16px;font-size:12px;line-height:1.6}
 .machine-register-heading h2{font-size:clamp(38px,4.2vw,62px);letter-spacing:-.055em;line-height:1.08;margin:13px 0 0;font-weight:700}
 .machine-controls{display:flex;align-items:center;gap:22px;border-top:1px solid #151515;border-bottom:1px solid #ddd;padding:21px 0;margin-bottom:34px}
 .machine-search{position:relative;display:flex;align-items:center;width:min(355px,100%);flex:none;height:43px;border:1px solid #cdcdcd;background:#fff}
@@ -37,9 +38,9 @@
 .machine-photo-stage:before{content:'';position:absolute;width:300px;height:300px;border:1px solid #e4e4e1;border-radius:50%}
 .machine-photo-stage img{position:absolute;inset:6% 5%;width:90%;height:88%;min-height:0;object-fit:contain;mix-blend-mode:multiply}
 .machine-photo-choices{display:flex;gap:7px;padding:10px;border-top:1px solid #e4e4e1;background:#f3f3f1}
-.machine-photo-choice{width:80px;height:62px;border:1px solid #ddd;background:#f3f3f1;padding:5px;display:grid;place-items:center;transition:border-color .15s}
+.machine-photo-choice{position:relative;flex:none;width:80px;height:62px;min-width:0;min-height:0;overflow:hidden;border:1px solid #ddd;background:#f3f3f1;padding:5px;transition:border-color .15s}
 .machine-photo-choice:hover,.machine-photo-choice.is-active{border-color:#151515}
-.machine-photo-choice img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.machine-photo-choice img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);min-width:0;min-height:0;object-fit:contain;mix-blend-mode:multiply}
 .machine-photo-unavailable{height:265px;background:#f1f1ef;display:flex;flex-direction:column;justify-content:space-between;padding:20px 25px;overflow:hidden}
 .machine-photo-unavailable span{font-size:10px;font-weight:600;letter-spacing:.08em}
 .machine-photo-unavailable strong{font-size:clamp(37px,5vw,75px);line-height:.96;letter-spacing:-.065em;max-width:600px}

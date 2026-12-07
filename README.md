@@ -6,4 +6,6 @@ The site is published from the `main` branch at the repository root: <https://am
 
 The contact form is a frontend preview. It validates fields and shows the intended department, but does not send a message. Department routing requires a backend before launch.
 
-Certificates are shown in a popup on the current page. Seven certificates use watermarked PDF previews, including the complete ISO 9001:2015 and ISO 37001:2025 documents. The other nine use image previews until clean source documents are available. Closing a popup preserves the page scroll position. Unwatermarked source PDFs are not included. A static site cannot prevent screenshots or saving a displayed preview.
+Certificates are shown as small watermarked images in a popup on the current page. The interface has no PDF viewer or download controls. Closing a popup preserves the page scroll position. A static site cannot prevent screenshots or saving a displayed image.
+
+The machinery model lists and quantities were revised from the supplied 25 November 2026 comment workbook: 28 excavators, 10 mixer trucks, and 12 dump trucks. The inventory is for internal project use and is not available for external rental.

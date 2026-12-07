@@ -7,19 +7,19 @@
   <title>Certificate Preview | BELIANEMAS SYNERGY</title>
   <link rel="stylesheet" href="assets/approved/fonts.css">
   <link rel="stylesheet" href="refined.css">
-  <link rel="stylesheet" href="motion.css?v=20261203-project-type">
+  <link rel="stylesheet" href="motion.css?v=20261207-amendments">
 </head>
 <body class="certificate-full-body">
   <main class="certificate-full-page">
     <header class="certificate-full-top">
       <div>
         <h1 id="certificate-title">Certificate preview</h1>
-        <p>Image preview. The original PDF is not available in this local mockup.</p>
+        <p>Watermarked image preview.</p>
       </div>
       <a href="./index.html#certifications">Back to certifications</a>
     </header>
     <figure class="certificate-full-figure">
-      <span class="certificate-sheet"><img id="certificate-image" alt="Watermarked certificate preview" draggable="false"></span>
+      <span class="certificate-sheet" style="max-width:240px"><img id="certificate-image" alt="Watermarked certificate preview" draggable="false"></span>
     </figure>
     <p class="certificate-full-caption">FOR PREVIEW ONLY</p>
   </main>
@@ -45,9 +45,7 @@
     const selected = new URLSearchParams(location.search).get('certificate');
     const index = selected !== null && /^\d+$/.test(selected) ? Number(selected) : -1;
     const certificate = previews[index];
-    if ([0, 1, 2, 3, 4, 6, 9].includes(index)) {
-      location.replace(`assets/approved/certifications/pdf-previews/${certificate[1].replace('.jpg', '.pdf')}?v=20261024-unified-sources`);
-    } else if (certificate) {
+    if (certificate) {
       document.title = `${certificate[0]} Preview | BELIANEMAS SYNERGY`;
       document.getElementById('certificate-title').textContent = certificate[0];
       const image = document.getElementById('certificate-image');
