@@ -4,7 +4,8 @@
 .machine-register{padding-top:94px;padding-bottom:116px}
 .machine-register-heading{margin-bottom:37px}
 .machine-overline{color:var(--machine-red)}
-.machine-disclaimer{display:block;margin-top:16px;font-size:12px;line-height:1.6}
+.machine-disclaimer{display:block;margin-top:16px;font-size:12px;font-style:italic;line-height:1.6}
+.machine-disclaimer-marker{color:var(--machine-red);font-weight:700}
 .machine-register-heading h2{font-size:clamp(38px,4.2vw,62px);letter-spacing:-.055em;line-height:1.08;margin:13px 0 0;font-weight:700}
 .machine-controls{display:flex;align-items:center;gap:22px;border-top:1px solid #151515;border-bottom:1px solid #ddd;padding:21px 0;margin-bottom:34px}
 .machine-search{position:relative;display:flex;align-items:center;width:min(355px,100%);flex:none;height:43px;border:1px solid #cdcdcd;background:#fff}
@@ -29,6 +30,8 @@
 .machine-category-qty small{font-size:9px;color:#888;font-weight:400}
 .machine-category.is-active .machine-category-qty{color:#ff8060}
 .machine-category.is-active .machine-category-qty small{color:#ddd}
+.machine-category:hover,.machine-category:focus-visible{background:#151515;color:#fff}
+.machine-category:hover .machine-category-qty,.machine-category:hover .machine-category-qty small,.machine-category:focus-visible .machine-category-qty,.machine-category:focus-visible .machine-category-qty small{color:#fff}
 .machine-detail{min-width:0;scroll-margin-top:94px}
 .machine-detail-top{min-height:119px}
 .machine-detail-group{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--machine-red);margin:3px 0 10px}
