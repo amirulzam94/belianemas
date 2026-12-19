@@ -1,0 +1,18 @@
+.elementor-3634 .elementor-element.elementor-element-7d31f8ce{--display:flex;}.elementor-3634 .elementor-element.elementor-element-e5ca9297{--display:flex;}.elementor-widget-heading .elementor-heading-title{font-family:var( --e-global-typography-primary-font-family ), Arial, sans-serif;font-weight:var( --e-global-typography-primary-font-weight );color:var( --e-global-color-primary );}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Arial, sans-serif;font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}.elementor-3634 .elementor-element.elementor-element-b637ae4e{--display:flex;}.elementor-3634 .elementor-element.elementor-element-a65d0318{--display:flex;}.elementor-3634 .elementor-element.elementor-element-3700e32b{--display:flex;}.elementor-3634 .elementor-element.elementor-element-b7c5f6a1{--display:flex;}:root{--page-title-display:none;}/* Start custom CSS for bes_contact, class: .elementor-element-be4ecad0 */#enquiry-form #form-status {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+#enquiry-form .field input:focus,
+#enquiry-form .field select:focus,
+#enquiry-form .field textarea:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}/* End custom CSS */

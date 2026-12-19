@@ -1,0 +1,61 @@
+.bes-reference main > .elementor, .bes-reference .bes-machinery { display: contents; }
+.bes-reference .hero .hero-bg { height: 100%; }
+.contact-form[data-enquiry-state="sending"] .btn[type="submit"],
+.contact-form[data-enquiry-state="success"] .btn[type="submit"] {
+  color: #fff;
+  opacity: 1;
+  cursor: default;
+  gap: 10px;
+  transform: none;
+  box-shadow: none;
+}
+.contact-form[data-enquiry-state="sending"] .btn[type="submit"] {
+  background: var(--red);
+  border-color: var(--red);
+}
+.contact-form[data-enquiry-state="success"] .btn[type="submit"] {
+  background: #187346;
+  border-color: #187346;
+}
+.contact-form[data-enquiry-state="sending"] .btn[type="submit"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 2px solid #ffffff60;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: bes-enquiry-spin .75s linear infinite;
+}
+.contact-form[data-enquiry-state="success"] .btn[type="submit"]::before {
+  content: "✓";
+  font-size: 18px;
+  line-height: 1;
+}
+@keyframes bes-enquiry-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-form[data-enquiry-state="sending"] .btn[type="submit"]::before { animation: none; }
+}
+
+.bes-theme-template.elementor-editor-active .e-con {
+  --gap: 0px;
+  --padding-top: 0px;
+  --padding-right: 0px;
+  --padding-bottom: 0px;
+  --padding-left: 0px;
+}
+.bes-theme-template.elementor-editor-active :is(.site-header, .footer-bottom, .footer-bottom > .e-con) {
+  --flex-direction: row;
+  flex-direction: row;
+}
+.bes-theme-template.elementor-editor-active .site-header > .elementor-widget-html,
+.bes-theme-template.elementor-editor-active .site-header > .elementor-widget-html > .elementor-widget-container,
+.bes-theme-template.elementor-editor-active .site-footer .elementor-widget,
+.bes-theme-template.elementor-editor-active .site-footer .elementor-widget-container {
+  display: contents;
+}
+.bes-theme-template.elementor-editor-active .site-header .elementor-empty-view { display: none; }
+.bes-theme-template.elementor-editor-active .site-footer,
+.bes-theme-template.elementor-editor-active .footer-grid > .e-con { display: block; }
