@@ -173,6 +173,69 @@ if(location.hash){requestAnimationFrame(()=>{const target=document.getElementByI
 
 // Motion stops while someone reads, focuses a card, or opens its details.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Count each company figure once, preserving its original text and any separate plus sign.
+const statFigures = $$('.stats .stat strong');
+if (statFigures.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
+  const counters = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      counters.get(entry.target)?.start();
+    }
+  });
+
+  for (const figure of statFigures) {
+    const text = figure.firstChild;
+    if (text?.nodeType !== Node.TEXT_NODE) continue;
+    const original = text.data;
+    const match = original.match(/^(\D*)(\d+)(\.\d+)?(\D*)$/);
+    if (!match) continue;
+    const [, prefix, integer, fraction = '', suffix] = match;
+    const precision = fraction.slice(1).length;
+    const scale = 10 ** precision;
+    const target = Math.round(Number(integer + fraction) * scale);
+
+    // Screen readers get the final value throughout the animation.
+    const label = document.createElement('span');
+    label.className = 'sr-only';
+    label.textContent = figure.textContent;
+    figure.after(label);
+    figure.setAttribute('aria-hidden', 'true');
+
+    let frame;
+    function draw(step) {
+      const value = prefix + (step / scale).toFixed(precision) + suffix;
+      if (text.data !== value) text.data = value;
+    }
+    function finish() {
+      cancelAnimationFrame(frame);
+      text.data = original;
+      figure.removeAttribute('aria-hidden');
+      label.remove();
+      counters.delete(figure);
+    }
+    function start() {
+      const from = performance.now();
+      function tick(now) {
+        const progress = Math.max(0, (now - from) / 1450);
+        if (progress >= 1) return finish();
+        draw(Math.floor(target * (1 - (1 - progress) ** 2)));
+        frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    draw(0);
+    counters.set(figure, {start, finish});
+    observer.observe(figure);
+  }
+  reducedMotion.addEventListener('change', () => {
+    observer.disconnect();
+    counters.forEach(counter => counter.finish());
+  }, {once:true});
+}
+
 // Elementor keeps its body classes after closing the viewer. Watch the dialog itself.
 const projectReels = $$('.ongoing-card .bes-project-gallery .gallery');
 const viewerChanges = new EventTarget();
@@ -394,7 +457,7 @@ $$('[data-carousel]').forEach(root=>{
  let first=0, busy=false, manualPause=reducedMotion.matches||root.dataset.carousel==='accreditations', hovered=false, focused=false, visible=false, timer, finishTimer, pointerStart=null, dragged=false;
  const count=slides.length, isProjects=root.dataset.carousel==='projects', interval=isProjects?6500:4800;
  function shown(){return Number(getComputedStyle(root).getPropertyValue('--visible-slides'))||3}
- function update(){const order=$$('.carousel-slide',track);order.forEach((s,i)=>{s.inert=i>=shown();s.setAttribute('aria-hidden',String(i>=shown()))});if(status)status.textContent=`${String(first+1).padStart(2,'0')} / ${String(count).padStart(2,'0')}`;if(pause){pause.textContent=manualPause?'▶':'Ⅱ';pause.setAttribute('aria-label',`${manualPause?'Play':'Pause'} ${isProjects?'project':'accreditation'} carousel`);pause.setAttribute('aria-pressed',String(manualPause))}root.classList.toggle('is-paused',manualPause||hovered||focused||!visible||document.hidden||dialog.open)}
+ function update(){const order=$$('.carousel-slide',track);order.forEach((s,i)=>{s.inert=i>=shown();s.setAttribute('aria-hidden',String(i>=shown()))});if(status){const position=`${String(first+1).padStart(2,'0')} / ${String(count).padStart(2,'0')}`;if(status.textContent!==position)status.textContent=position}if(pause){pause.textContent=manualPause?'▶':'Ⅱ';pause.setAttribute('aria-label',`${manualPause?'Play':'Pause'} ${isProjects?'project':'accreditation'} carousel`);pause.setAttribute('aria-pressed',String(manualPause))}root.classList.toggle('is-paused',manualPause||hovered||focused||!visible||document.hidden||dialog.open)}
  function schedule(){clearTimeout(timer);update();if(!manualPause&&!hovered&&!focused&&visible&&!document.hidden&&!dialog.open)timer=setTimeout(()=>move(1,false),interval)}
  function move(direction,manual=true){if(busy)return;if(manual)manualPause=true;clearTimeout(timer);busy=true;const step=track.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);const finish=()=>{clearTimeout(finishTimer);track.style.transition='none';if(direction>0)track.append(track.firstElementChild);track.style.transform='translateX(0)';first=(first+direction+count)%count;busy=false;update();schedule()};if(reducedMotion.matches){if(direction<0)track.prepend(track.lastElementChild);finish();return}track.style.transition='none';if(direction<0){track.prepend(track.lastElementChild);track.style.transform=`translateX(-${step}px)`}else track.style.transform='translateX(0)';void track.offsetWidth;track.style.transition='transform 700ms cubic-bezier(.22,.61,.36,1)';track.style.transform=direction>0?`translateX(-${step}px)`:'translateX(0)';finishTimer=setTimeout(finish,720)}
  $('[data-prev]',root).addEventListener('click',()=>move(-1));$('[data-next]',root).addEventListener('click',()=>move(1));if(pause)pause.addEventListener('click',()=>{manualPause=!manualPause;schedule()});

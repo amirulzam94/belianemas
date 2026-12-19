@@ -6,7 +6,7 @@
 .machine-overline{color:var(--machine-red)}
 .machine-disclaimer{display:block;margin-top:16px;font-size:12px;font-style:italic;line-height:1.6}
 .machine-disclaimer-marker{color:var(--red);font-weight:700}
-.machine-register-heading h2{font-size:clamp(38px,4.2vw,62px);letter-spacing:-.055em;line-height:1.08;margin:13px 0 0;font-weight:700}
+.machine-register-heading h2{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.045em;line-height:1.1;margin:0;font-weight:700}
 .machine-controls{display:flex;align-items:center;gap:22px;border-top:1px solid #151515;border-bottom:1px solid #ddd;padding:21px 0;margin-bottom:34px}
 .machine-search{position:relative;display:flex;align-items:center;width:min(355px,100%);flex:none;height:43px;border:1px solid #cdcdcd;background:#fff}
 .machine-search:focus-within{border-color:#151515}
@@ -64,6 +64,6 @@
 .machine-empty p{font-size:12px;color:#666}
 .machine-empty button{border:0;background:none;border-bottom:1px solid #111;padding:10px 0 6px;margin-top:20px;font-size:12px;font-weight:600}
 @media(max-width:1100px){.machine-controls{flex-wrap:wrap}.machine-search{width:100%}.machine-filters{width:100%}.machine-workspace{gap:25px;grid-template-columns:260px minmax(0,1fr)}.machine-photo-stage{height:320px}}
-@media(max-width:760px){.machine-register{padding-top:64px;padding-bottom:76px}.machine-register-heading{margin-bottom:27px}.machine-register-heading h2{font-size:42px}.machine-controls{margin-bottom:22px;padding:16px 0}.machine-filter{padding:9px}.machine-workspace{display:block}.machine-rail{margin-bottom:30px}.machine-category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.machine-category{border:1px solid #ddd;min-height:56px;min-width:0;padding:8px 10px;gap:12px}.machine-category:hover,.machine-category:focus-visible,.machine-category.is-active{padding-left:10px}.machine-category-name{font-size:10px}.machine-category-qty{font-size:11px}.machine-category-qty small{display:none}.machine-detail-top{min-height:102px}.machine-detail h3{font-size:35px}.machine-photo-stage{height:300px}}
+@media(max-width:760px){.machine-register{padding-top:64px;padding-bottom:76px}.machine-register-heading{margin-bottom:27px}.machine-register-heading h2{font-size:32px}.machine-controls{margin-bottom:22px;padding:16px 0}.machine-filter{padding:9px}.machine-workspace{display:block}.machine-rail{margin-bottom:30px}.machine-category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.machine-category{border:1px solid #ddd;min-height:56px;min-width:0;padding:8px 10px;gap:12px}.machine-category:hover,.machine-category:focus-visible,.machine-category.is-active{padding-left:10px}.machine-category-name{font-size:10px}.machine-category-qty{font-size:11px}.machine-category-qty small{display:none}.machine-detail-top{min-height:102px}.machine-detail h3{font-size:35px}.machine-photo-stage{height:300px}}
 @media(max-width:450px){.machine-category-list{grid-template-columns:1fr}.machine-photo-stage{height:245px}.machine-model{font-size:11px;gap:12px}.machine-empty{padding:30px;min-height:340px}}
 @media(prefers-reduced-motion:reduce){.machine-category{transition:none}}
