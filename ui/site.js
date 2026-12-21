@@ -5,20 +5,20 @@ const arrow = '<svg class="site-arrow" viewBox="0 0 64 64" aria-hidden="true" fo
 const certifications = [
  {issuer:'ISO',title:'Quality Management System',code:'ISO 9001:2015',expiry:'Valid through 15 August 2027',preview:'iso-9001-2015-preview.jpg',kind:'Management system'},
  {issuer:'ISO',title:'Anti-Bribery Management System',code:'ISO 37001:2025',expiry:'Valid through 24 August 2029',preview:'iso-37001-2025-preview.jpg',kind:'Management system'},
- {issuer:'CIDB',title:'Contractor Registration',code:'Grade G7 · PPK',expiry:'Valid through 6 December 2028',preview:'cidb-ppk-preview.jpg',kind:'Government registration'},
- {issuer:'CIDB',title:'Government Works Procurement',code:'SPKK',expiry:'Valid through 6 December 2028',preview:'cidb-spkk-preview.jpg',kind:'Government registration'},
- {issuer:'CIDB',title:'Contractor Performance',code:'SCORE · 4-Star Rating',expiry:'Valid through 1 October 2027',preview:'cidb-score-4-star-preview.jpg',kind:'Performance rating'},
- {issuer:'UPKJ',title:'Mechanical Works Registration',code:'UPKJ-M-00106',expiry:'Valid through 12 March 2028',preview:'upkj-mechanical-preview.jpg',kind:'Government registration'},
- {issuer:'UPKJ',title:'Bumiputera Status',code:'Registered',expiry:'Valid through 31 July 2027',preview:'upkj-bumiputera-status-preview.jpg',kind:'Government registration'},
- {issuer:'UPKJ',title:'State Rescue Contractor',code:'Registered contractor',expiry:'Valid through 24 November 2027',preview:'upkj-state-rescue-contractor-preview.jpg',kind:'Government registration'},
- {issuer:'UPKJ',title:'Sarawak Contractor Status',code:'STB · Works & Mechanical',expiry:'Works through 31 July 2027 · Mechanical through 12 March 2028',preview:'upkj-stb-preview.jpg',kind:'Government registration'},
- {issuer:'UPKJ',title:'Works Registration',code:'UPKJ-W-021448',expiry:'Valid through 31 July 2027',preview:'upkj-work-preview.jpg',kind:'Government registration'},
- {issuer:'PKK',title:'Bumiputera Contractor Status',code:'Registered',expiry:'Valid through 6 December 2028',preview:'pkk-bumiputera-status-preview.jpg',kind:'Government registration'},
- {issuer:'MOF',title:'Ministry of Finance Registration',code:'Registered supplier',expiry:'Valid through 22 December 2026',preview:'mof-registration-preview.jpg',kind:'Government registration'},
- {issuer:'PETRONAS',title:'PETRONAS License',code:'Licensed vendor',expiry:'Valid through 2 December 2028',preview:'petronas-license-preview.jpg',kind:'Vendor license'},
- {issuer:'PETROS',title:'PETROS Vendor Registration',code:'P260267',expiry:'Valid through 14 June 2029',preview:'petros-vendor-registration-preview.jpg',kind:'Vendor registration'},
- {issuer:'MAHB',title:'Malaysia Airports Registration',code:'Registered vendor',expiry:'Valid through 10 November 2027',preview:'mahb-registration-preview.jpg',kind:'Vendor registration'},
- {issuer:'MBAM',title:'Master Builders Association Malaysia',code:'Member certificate · 2026',expiry:'2026 certificate',preview:'mbam-2026-preview.jpg',kind:'Industry membership'}
+ {issuer:'CIDB',title:'CIDB Contractor Registration',code:'Grade G7 · PPK',expiry:'Valid through 6 December 2028',preview:'cidb-ppk-preview.jpg',kind:'Government registration'},
+ {issuer:'CIDB',title:'CIDB Contractors Registration',code:'SPKK',expiry:'Valid through 6 December 2028',preview:'cidb-spkk-preview.jpg',kind:'Government registration'},
+ {issuer:'CIDB',title:'CIDB Star Rating Assessment',code:'SCORE · 4★',expiry:'Valid through 1 October 2027',preview:'cidb-score-4-star-preview.jpg',kind:'Performance rating'},
+ {issuer:'PKK',title:'Pusat Khidmat Kontraktor',code:'Bumiputera Status',expiry:'Valid through 6 December 2028',preview:'pkk-bumiputera-status-preview.jpg',kind:'Government registration'},
+ {issuer:'MOF',title:'Ministry of Finance, Malaysia',code:'Company Registration Certificate',expiry:'Valid through 22 December 2026',preview:'mof-registration-preview.jpg',kind:'Government registration'},
+ {issuer:'UPKJ',title:'Sarawak Financial Secretary’s Office',code:'UPKJ-W-021448',expiry:'Valid through 31 July 2027',preview:'upkj-work-preview.jpg',kind:'Government registration'},
+ {issuer:'UPKJ',title:'Sarawak Financial Secretary’s Office',code:'UPKJ-M-00106',expiry:'Valid through 12 March 2028',preview:'upkj-mechanical-preview.jpg',kind:'Government registration'},
+ {issuer:'UPKJ',title:'Sarawak Financial Secretary’s Office',code:'UPKJ – Bumiputera Status (Works & Mechanical)',expiry:'Works through 31 July 2027 · Mechanical through 12 March 2028',preview:'upkj-stb-preview.jpg',kind:'Government registration'},
+ {issuer:'UPKJ',title:'Sarawak Financial Secretary’s Office',code:'Rescue Contractor',expiry:'Valid through 24 November 2027',preview:'upkj-state-rescue-contractor-preview.jpg',kind:'Government registration'},
+ {issuer:'PETRONAS',title:'Petronas Nasional Berhad',code:'Petronas License Vendor',expiry:'Valid through 2 December 2028',preview:'petronas-license-preview.jpg',kind:'Vendor license'},
+ {issuer:'PETROS',title:'Petroleum Sarawak Berhad',code:'Petros License Vendor P260267',expiry:'Valid through 14 June 2029',preview:'petros-vendor-registration-preview.jpg',kind:'Vendor registration'},
+ {issuer:'MAHB',title:'Malaysia Airports Holdings Berhad',code:'Company Registration Certification 105787',expiry:'Valid through 10 November 2027',preview:'mahb-registration-preview.jpg',kind:'Vendor registration'},
+ {issuer:'MBAM',title:'Master Builders Association Malaysia',code:'Member certificate · 01103/21',expiry:'2026 certificate',preview:'mbam-2026-preview.jpg',kind:'Industry membership'}
+
 ];
 const services = [
  {title:'General building & civil engineering',image:'/belianemas/ui/assets/approved/specialize-19.webp',items:[['Institutional & government facilities','Security, training and education facilities, including APMM Kuantan and Kuching Polytechnic.'],['Architectural & structural works','Concrete structures, brickwork and finishes for buildings and staff quarters.'],['M&E integration','Mechanical and electrical services coordinated with civil and structural works.']]},
@@ -28,7 +28,7 @@ const services = [
  {title:'Rail transit infrastructure',image:'/belianemas/ui/assets/approved/specialize-16.webp',items:[['Elevated stations & associated works','Elevated station construction for MRT Laluan 2, including Equine Park and Taman Putra Permai.']]}
 ];
 const serviceBody = s => `<div class="service-body">${s.items.map(([t,p],i)=>`<article class="service-detail" style="--service-row-index:${i}"><strong>${t}</strong><p>${p}</p></article>`).join('')}</div>`;
-function certificateLabel(c){return c.code.startsWith(c.issuer) ? c.code : `${c.issuer} ${c.code}`}
+function certificateLabel(c){return c.code.toLowerCase().startsWith(c.issuer.toLowerCase()) ? c.code : `${c.issuer} ${c.code}`}
 function certificatePreview(c){return `/belianemas/ui/assets/approved/certifications/previews/${c.preview}?v=20261217`}
 function policyText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $$('.job-opening').forEach(details=>{
@@ -457,9 +457,76 @@ $$('[data-carousel]').forEach(root=>{
  let first=0, busy=false, manualPause=reducedMotion.matches||root.dataset.carousel==='accreditations', hovered=false, focused=false, visible=false, timer, finishTimer, pointerStart=null, dragged=false;
  const count=slides.length, isProjects=root.dataset.carousel==='projects', interval=isProjects?6500:4800;
  function shown(){return Number(getComputedStyle(root).getPropertyValue('--visible-slides'))||3}
- function update(){const order=$$('.carousel-slide',track);order.forEach((s,i)=>{s.inert=i>=shown();s.setAttribute('aria-hidden',String(i>=shown()))});if(status){const position=`${String(first+1).padStart(2,'0')} / ${String(count).padStart(2,'0')}`;if(status.textContent!==position)status.textContent=position}if(pause){pause.textContent=manualPause?'▶':'Ⅱ';pause.setAttribute('aria-label',`${manualPause?'Play':'Pause'} ${isProjects?'project':'accreditation'} carousel`);pause.setAttribute('aria-pressed',String(manualPause))}root.classList.toggle('is-paused',manualPause||hovered||focused||!visible||document.hidden||dialog.open)}
+ const grouped=root.dataset.carousel==='accreditations';
+ if(grouped){
+  status?.setAttribute('aria-label','Visible certificates');
+  viewport.addEventListener('dragstart',event=>event.preventDefault());
+  $('[data-prev]',root).setAttribute('aria-label','Previous certificates');
+  $('[data-next]',root).setAttribute('aria-label','Next certificates');
+ }
+ let pageSize=0;
+ function update(){
+  const visibleCount=Math.min(count,shown());
+  // Keep the current certificate on screen when the page size changes.
+  if(grouped&&visibleCount&&!busy&&visibleCount!==pageSize){
+   pageSize=visibleCount;
+   const aligned=Math.min(Math.floor(first/visibleCount)*visibleCount,count-visibleCount);
+   if(aligned!==first){
+    track.prepend(...slides.slice(aligned,first));
+    first=aligned;
+   }
+  }
+  $$('.carousel-slide',track).forEach((s,i)=>{
+   s.inert=i>=visibleCount;
+   s.setAttribute('aria-hidden',String(s.inert));
+  });
+  if(status){
+   const pad=n=>String(n).padStart(2,'0');
+   const range=grouped&&visibleCount>1?pad(first+1)+'–'+pad(first+visibleCount):pad(first+1);
+   const position=range+' / '+pad(count);
+   if(status.textContent!==position)status.textContent=position;
+  }
+  if(pause){
+   pause.textContent=manualPause?'▶':'Ⅱ';
+   pause.setAttribute('aria-label',(manualPause?'Play':'Pause')+' '+(isProjects?'project':'accreditation')+' carousel');
+   pause.setAttribute('aria-pressed',String(manualPause));
+  }
+  root.classList.toggle('is-paused',manualPause||hovered||focused||!visible||document.hidden||dialog.open);
+ }
  function schedule(){clearTimeout(timer);update();if(!manualPause&&!hovered&&!focused&&visible&&!document.hidden&&!dialog.open)timer=setTimeout(()=>move(1,false),interval)}
- function move(direction,manual=true){if(busy)return;if(manual)manualPause=true;clearTimeout(timer);busy=true;const step=track.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);const finish=()=>{clearTimeout(finishTimer);track.style.transition='none';if(direction>0)track.append(track.firstElementChild);track.style.transform='translateX(0)';first=(first+direction+count)%count;busy=false;update();schedule()};if(reducedMotion.matches){if(direction<0)track.prepend(track.lastElementChild);finish();return}track.style.transition='none';if(direction<0){track.prepend(track.lastElementChild);track.style.transform=`translateX(-${step}px)`}else track.style.transform='translateX(0)';void track.offsetWidth;track.style.transition='transform 700ms cubic-bezier(.22,.61,.36,1)';track.style.transform=direction>0?`translateX(-${step}px)`:'translateX(0)';finishTimer=setTimeout(finish,720)}
+ function move(direction,manual=true){
+  if(busy||count<=1)return;
+  if(manual)manualPause=true;
+  clearTimeout(timer);
+  const size=grouped?pageSize:1;
+  if(count<=size)return;
+  // A short last page shares the final card of the preceding page.
+  const last=count-size;
+  const next=direction>0
+   ? (first===last?0:Math.min(first+size,last))
+   : (first===0?last:Math.floor((first-1)/size)*size);
+  const amount=(direction*(next-first)+count)%count;
+  const step=track.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);
+  const offset='translateX(-'+(step*amount)+'px)';
+  busy=true;
+  const finish=()=>{
+   clearTimeout(finishTimer);
+   track.style.transition='none';
+   if(direction>0)track.append(...Array.from(track.children).slice(0,amount));
+   track.style.transform='translateX(0)';
+   first=next;
+   busy=false;
+   schedule();
+  };
+  track.style.transition='none';
+  if(direction<0)track.prepend(...Array.from(track.children).slice(-amount));
+  if(reducedMotion.matches){finish();return}
+  track.style.transform=direction<0?offset:'translateX(0)';
+  void track.offsetWidth;
+  track.style.transition='transform 700ms cubic-bezier(.22,.61,.36,1)';
+  track.style.transform=direction>0?offset:'translateX(0)';
+  finishTimer=setTimeout(finish,720);
+ }
  $('[data-prev]',root).addEventListener('click',()=>move(-1));$('[data-next]',root).addEventListener('click',()=>move(1));if(pause)pause.addEventListener('click',()=>{manualPause=!manualPause;schedule()});
  viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
  root.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hovered=true;schedule()}});root.addEventListener('pointerleave',()=>{hovered=false;schedule()});
