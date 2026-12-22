@@ -17,7 +17,7 @@ const certifications = [
  {issuer:'PETRONAS',title:'Petronas Nasional Berhad',code:'Petronas License Vendor',expiry:'Valid through 2 December 2028',preview:'petronas-license-preview.jpg',kind:'Vendor license'},
  {issuer:'PETROS',title:'Petroleum Sarawak Berhad',code:'Petros License Vendor P260267',expiry:'Valid through 14 June 2029',preview:'petros-vendor-registration-preview.jpg',kind:'Vendor registration'},
  {issuer:'MAHB',title:'Malaysia Airports Holdings Berhad',code:'Company Registration Certification 105787',expiry:'Valid through 10 November 2027',preview:'mahb-registration-preview.jpg',kind:'Vendor registration'},
- {issuer:'MBAM',title:'Master Builders Association Malaysia',code:'Member certificate · 01103/21',expiry:'2026 certificate',preview:'mbam-2026-preview.jpg',kind:'Industry membership'}
+ {issuer:'MBAM',title:'Master Builders Association Malaysia',code:'Member Certificate 01103/21',expiry:'2026 certificate',preview:'mbam-2026-preview.jpg',kind:'Industry membership'}
 
 ];
 const services = [
