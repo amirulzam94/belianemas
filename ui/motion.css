@@ -1427,9 +1427,10 @@ body:has(.csr-albums,.bes-moments,.bes-project-gallery) .elementor-lightbox.dial
 
 /* Decorative photos use the existing hero box, independent of the copy. */
 .policy-hero:has(+ .project-listings){
- --page-image:url("assets/approved/bes-hero-projects.webp");
+ --page-image:url("assets/approved/bes-betong-dawn.webp");
  --photo-width:90%;
- --photo-focus:64% 21%;
+ --photo-focus:70% top;
+ --phone-focus:86% top;
 }
 #machinery-background{
  --page-image:url("assets/approved/bes-machinery-operator.webp");
